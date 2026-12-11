@@ -178,10 +178,12 @@ export default function Checkout() {
 
         <div className="row g-3 mb-4">
           <div className="col-12 col-md-6">
-            <label className="form-label small">Nombre*</label>
+            <label htmlFor="co-nombre" className="form-label small">Nombre*</label>
             <input
+              id="co-nombre"
               type="text"
               name="nombre"
+              autoComplete="given-name"
               value={form.nombre}
               onChange={handleChange}
               className={`form-control bg-dark text-light border-secondary ${
@@ -192,10 +194,12 @@ export default function Checkout() {
           </div>
 
           <div className="col-12 col-md-6">
-            <label className="form-label small">Apellidos*</label>
+            <label htmlFor="co-apellidos" className="form-label small">Apellidos*</label>
             <input
+              id="co-apellidos"
               type="text"
               name="apellidos"
+              autoComplete="family-name"
               value={form.apellidos}
               onChange={handleChange}
               className={`form-control bg-dark text-light border-secondary ${
@@ -206,10 +210,12 @@ export default function Checkout() {
           </div>
 
           <div className="col-12">
-            <label className="form-label small">Correo*</label>
+            <label htmlFor="co-correo" className="form-label small">Correo*</label>
             <input
+              id="co-correo"
               type="email"
               name="correo"
+              autoComplete="email"
               value={form.correo}
               onChange={handleChange}
               className={`form-control bg-dark text-light border-secondary ${
@@ -225,10 +231,12 @@ export default function Checkout() {
 
         <div className="row g-3 mb-4">
           <div className="col-12 col-md-8">
-            <label className="form-label small">Calle*</label>
+            <label htmlFor="co-calle" className="form-label small">Calle*</label>
             <input
+              id="co-calle"
               type="text"
               name="calle"
+              autoComplete="street-address"
               value={form.calle}
               onChange={handleChange}
               className={`form-control bg-dark text-light border-secondary ${
@@ -239,10 +247,12 @@ export default function Checkout() {
           </div>
 
           <div className="col-12 col-md-4">
-            <label className="form-label small">Departamento (opcional)</label>
+            <label htmlFor="co-departamento" className="form-label small">Departamento (opcional)</label>
             <input
+              id="co-departamento"
               type="text"
               name="departamento"
+              autoComplete="address-line2"
               placeholder="Ej: 603"
               value={form.departamento}
               onChange={handleChange}
@@ -251,9 +261,11 @@ export default function Checkout() {
           </div>
 
           <div className="col-12 col-md-6">
-            <label className="form-label small">Región*</label>
+            <label htmlFor="co-region" className="form-label small">Región*</label>
             <select
+              id="co-region"
               name="region"
+              autoComplete="address-level1"
               value={form.region}
               onChange={handleChange}
               className="form-select bg-dark text-light border-secondary"
@@ -267,9 +279,11 @@ export default function Checkout() {
           </div>
 
           <div className="col-12 col-md-6">
-            <label className="form-label small">Comuna*</label>
+            <label htmlFor="co-comuna" className="form-label small">Comuna*</label>
             <select
+              id="co-comuna"
               name="comuna"
+              autoComplete="address-level2"
               value={form.comuna}
               onChange={handleChange}
               className="form-select bg-dark text-light border-secondary"
@@ -283,9 +297,11 @@ export default function Checkout() {
           </div>
 
           <div className="col-12">
-            <label className="form-label small">Indicaciones para la entrega (opcional)</label>
+            <label htmlFor="co-indicaciones" className="form-label small">Indicaciones para la entrega (opcional)</label>
             <textarea
+              id="co-indicaciones"
               name="indicaciones"
+              autoComplete="off"
               rows="2"
               placeholder="Ej: Entre calles, color del edificio, no tiene timbre"
               value={form.indicaciones}

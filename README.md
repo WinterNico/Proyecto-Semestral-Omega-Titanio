@@ -200,7 +200,7 @@ react-app/
 npm test
 ```
 
-**Resultado:** 29 pruebas, todas exitosas.
+**Resultado:** 48 pruebas, todas exitosas.
 
 - `admin.spec.js`: validaciones (RUN, correo, precios) y repositorio.
 - `components.spec.js`: `MetricCard` y `RutaProtegida`:
@@ -208,6 +208,7 @@ npm test
   - el cliente vuelve a la tienda;
   - el admin y el vendedor entran al panel;
   - el vendedor no entra a usuarios, pero el admin sí.
+- `formularios.spec.js` (Login, Registro y Contacto): etiquetas asociadas (`htmlFor`/`id`), `autocomplete`, sugerencias con `datalist`, errores en tiempo real, contador de caracteres y comunas que cambian según la región (manipulación del DOM).
 
 | Cobertura | Sentencias | Ramas | Funciones | Líneas |
 |---|---|---|---|---|

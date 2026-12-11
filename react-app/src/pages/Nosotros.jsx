@@ -3,20 +3,20 @@ export default function Nosotros() {
     {
       inicial: 'N',
       nombre: 'Nicolás Morales',
-      rol: 'Estructura & Vistas Tienda',
-      desc: 'Encargado de estructurar el maquetado semántico y las vistas de usuario en React.',
+      rol: 'Backend & Base de Datos',
+      desc: 'Responsable del backend base: entidades, servicios, controladores CRUD, datos de prueba y pruebas unitarias en Spring Boot.',
     },
     {
       inicial: 'E',
       nombre: 'Exequiel Romero',
-      rol: 'Datos, Estado & Validaciones',
-      desc: 'Responsable de la capa de persistencia en LocalStorage, Context y validaciones.',
+      rol: 'Seguridad & Sesión',
+      desc: 'Responsable del JWT en el backend, la renovación automática del token, la sesión persistente y las rutas protegidas por rol.',
     },
     {
       inicial: 'J',
       nombre: 'Javier Tapia',
-      rol: 'Diseño UI, Admin & Pruebas',
-      desc: 'Responsable del diseño responsivo, panel de administración y pruebas unitarias.',
+      rol: 'Integración & Panel Admin',
+      desc: 'Responsable de conectar la tienda, el carrito, el checkout y el panel de administración con la API REST.',
     },
   ];
 
@@ -31,7 +31,20 @@ export default function Nosotros() {
         </p>
       </section>
 
-      <h2 className="h4 fw-bold text-success mb-4">El Equipo Desarrollador</h2>
+      <section className="mb-5" aria-labelledby="nosotros-video">
+        <h2 id="nosotros-video" className="h4 fw-bold text-success mb-3">Conoce Omega Titanio</h2>
+        <div className="ratio ratio-16x9 border border-secondary rounded overflow-hidden">
+          <iframe
+            src="https://www.youtube.com/embed/zPwK-h8RHWs"
+            title="Video de presentación de Omega Titanio"
+            loading="lazy"
+            allowFullScreen
+          ></iframe>
+        </div>
+      </section>
+
+      <section aria-labelledby="nosotros-equipo">
+      <h2 id="nosotros-equipo" className="h4 fw-bold text-success mb-4">El Equipo Desarrollador</h2>
       <div className="row g-4">
         {equipo.map((m) => (
           <div className="col-12 col-md-4" key={m.nombre}>
@@ -49,6 +62,7 @@ export default function Nosotros() {
           </div>
         ))}
       </div>
+      </section>
     </div>
   );
 }

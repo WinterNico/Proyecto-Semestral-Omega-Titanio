@@ -51,12 +51,21 @@ export default function Login() {
             </p>
           </div>
 
-          {error && <div className="alert alert-danger py-2 small">{error}</div>}
+          {error && <div className="alert alert-danger py-2 small" role="alert">{error}</div>}
 
           <form onSubmit={handleSubmit} noValidate>
+            <datalist id="login-correos">
+              <option value="pedro@duoc.cl" />
+              <option value="vendedor@duoc.cl" />
+              <option value="gamer.chile@gmail.com" />
+            </datalist>
             <div className="mb-3">
-              <label className="form-label small">Correo Electrónico *</label>
+              <label htmlFor="login-correo" className="form-label small">Correo Electrónico *</label>
               <input
+                id="login-correo"
+                name="correo"
+                autoComplete="username"
+                list="login-correos"
                 type="email"
                 placeholder="pedro@duoc.cl / gamer.chile@gmail.com"
                 value={correo}
@@ -66,8 +75,12 @@ export default function Login() {
             </div>
 
             <div className="mb-3">
-              <label className="form-label small">Contraseña *</label>
+              <label htmlFor="login-password" className="form-label small">Contraseña *</label>
               <input
+                id="login-password"
+                name="password"
+                autoComplete="current-password"
+                maxLength={10}
                 type="password"
                 placeholder="Entre 4 y 10 caracteres"
                 value={password}

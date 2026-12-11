@@ -16,7 +16,7 @@ export default function ProductCard({ producto, nombreCategoria }) {
   };
 
   return (
-    <div className="card h-100 bg-secondary bg-opacity-10 text-light border-secondary shadow-sm">
+    <article className="card h-100 bg-secondary bg-opacity-10 text-light border-secondary shadow-sm">
       <div className="position-relative">
         <img
           src={producto.imagen || '/assets/img/steamverde.jpg'}
@@ -75,6 +75,6 @@ export default function ProductCard({ producto, nombreCategoria }) {
           </div>
         </div>
       </div>
-    </div>
+    </article>
   );
 }

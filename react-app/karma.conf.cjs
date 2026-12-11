@@ -27,14 +27,16 @@ module.exports = function(config) {
     { pattern: 'src/utils/validaciones.js', type: 'module', included: false },
     { pattern: 'src/data/db.js', type: 'module', included: false },
     { pattern: 'tests/admin.spec.js', type: 'module', included: true },
-    { pattern: 'tests/components.spec.js', type: 'module', included: true }
+    { pattern: 'tests/components.spec.js', type: 'module', included: true },
+    { pattern: 'tests/formularios.spec.js', type: 'module', included: true }
     ],
 
     // Preprocesadores
     preprocessors: {
       'src/utils/validaciones.js': ['coverage'],
       'src/data/db.js': ['coverage'],
-      'tests/components.spec.js': ['esbuild'] 
+      'tests/components.spec.js': ['esbuild'] ,
+      'tests/formularios.spec.js': ['esbuild']
     },
 
     // Configuración de esbuild para JSX y resolución de modulos (solo para tests)

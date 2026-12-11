@@ -155,8 +155,9 @@ const AdminNuevoProducto = () => {
           <form onSubmit={handleSubmit} className="form-standard" noValidate>
             <div className="row mb-3">
               <div className="col-md-6">
-                <label className="form-label fw-bold">Código de Producto *</label>
+                <label htmlFor="prod-codigo" className="form-label fw-bold">Código de Producto *</label>
                 <input
+                  id="prod-codigo"
                   type="text"
                   className={`form-control bg-dark text-light border-secondary ${errores.codigo ? 'is-invalid' : ''}`}
                   name="codigo"
@@ -169,8 +170,10 @@ const AdminNuevoProducto = () => {
                 {errores.codigo && <div className="invalid-feedback">{errores.codigo}</div>}
               </div>
               <div className="col-md-6">
-                <label className="form-label fw-bold">Nombre del Producto *</label>
+                <label htmlFor="prod-nombre" className="form-label fw-bold">Nombre del Producto *</label>
                 <input
+                  id="prod-nombre"
+                  autoComplete="given-name"
                   type="text"
                   className={`form-control bg-dark text-light border-secondary ${errores.nombre ? 'is-invalid' : ''}`}
                   name="nombre"
@@ -185,8 +188,9 @@ const AdminNuevoProducto = () => {
             </div>
 
             <div className="mb-3">
-              <label className="form-label fw-bold">Descripción del Juego</label>
+              <label htmlFor="prod-descripcion" className="form-label fw-bold">Descripción del Juego</label>
               <textarea
+                id="prod-descripcion"
                 className="form-control bg-dark text-light border-secondary"
                 name="descripcion"
                 rows="3"
@@ -199,8 +203,9 @@ const AdminNuevoProducto = () => {
 
             <div className="row mb-3">
               <div className="col-md-6">
-                <label className="form-label fw-bold">Precio ($ CLP) *</label>
+                <label htmlFor="prod-precio" className="form-label fw-bold">Precio ($ CLP) *</label>
                 <input
+                  id="prod-precio"
                   type="number"
                   className={`form-control bg-dark text-light border-secondary ${errores.precio ? 'is-invalid' : ''}`}
                   name="precio"
@@ -213,8 +218,9 @@ const AdminNuevoProducto = () => {
                 {errores.precio && <div className="invalid-feedback">{errores.precio}</div>}
               </div>
               <div className="col-md-6">
-                <label className="form-label fw-bold">Categoría *</label>
+                <label htmlFor="prod-categoriaId" className="form-label fw-bold">Categoría *</label>
                 <select
+                  id="prod-categoriaId"
                   className={`form-select bg-dark text-light border-secondary ${errores.categoriaId ? 'is-invalid' : ''}`}
                   name="categoriaId"
                   required
@@ -234,8 +240,9 @@ const AdminNuevoProducto = () => {
 
             <div className="row mb-3">
               <div className="col-md-6">
-                <label className="form-label fw-bold">Stock Total *</label>
+                <label htmlFor="prod-stock" className="form-label fw-bold">Stock Total *</label>
                 <input
+                  id="prod-stock"
                   type="number"
                   className={`form-control bg-dark text-light border-secondary ${errores.stock ? 'is-invalid' : ''}`}
                   name="stock"
@@ -248,8 +255,9 @@ const AdminNuevoProducto = () => {
                 {errores.stock && <div className="invalid-feedback">{errores.stock}</div>}
               </div>
               <div className="col-md-6">
-                <label className="form-label fw-bold">Stock Crítico</label>
+                <label htmlFor="prod-stockCritico" className="form-label fw-bold">Stock Crítico</label>
                 <input
+                  id="prod-stockCritico"
                   type="number"
                   className="form-control bg-dark text-light border-secondary"
                   name="stockCritico"
@@ -278,10 +286,11 @@ const AdminNuevoProducto = () => {
                 </div>
               </div>
               <div className="col-md-6">
-                <label className={`form-label fw-bold ${!formData.oferta ? 'text-muted' : ''}`}>
+                <label htmlFor="prod-descuento" className={`form-label fw-bold ${!formData.oferta ? 'text-muted' : ''}`}>
                   Descuento (%)
                 </label>
                 <input
+                  id="prod-descuento"
                   type="number"
                   className={`form-control bg-dark text-light border-secondary ${errores.descuento ? 'is-invalid' : ''}`}
                   name="descuento"
@@ -297,8 +306,9 @@ const AdminNuevoProducto = () => {
             </div>
 
             <div className="mb-3">
-              <label className="form-label fw-bold">Imagen Principal (URL)</label>
+              <label htmlFor="prod-imagen" className="form-label fw-bold">Imagen Principal (URL)</label>
               <input
+                id="prod-imagen"
                 type="text"
                 className="form-control bg-dark text-light border-secondary"
                 name="imagen"
@@ -309,8 +319,9 @@ const AdminNuevoProducto = () => {
             </div>
 
             <div className="mb-3">
-              <label className="form-label fw-bold">Capturas Adicionales (URLs separadas por coma)</label>
+              <label htmlFor="prod-capturas" className="form-label fw-bold">Capturas Adicionales (URLs separadas por coma)</label>
               <input
+                id="prod-capturas"
                 type="text"
                 className="form-control bg-dark text-light border-secondary"
                 name="capturas"
@@ -321,8 +332,9 @@ const AdminNuevoProducto = () => {
             </div>
 
             <div className="mb-4">
-              <label className="form-label fw-bold">Trailer (URL YouTube embed)</label>
+              <label htmlFor="prod-trailer" className="form-label fw-bold">Trailer (URL YouTube embed)</label>
               <input
+                id="prod-trailer"
                 type="url"
                 className="form-control bg-dark text-light border-secondary"
                 name="trailer"

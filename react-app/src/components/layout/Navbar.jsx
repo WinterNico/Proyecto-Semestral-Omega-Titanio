@@ -27,7 +27,8 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-black border-bottom border-success sticky-top">
+    <header className="sticky-top">
+    <nav className="navbar navbar-expand-lg navbar-dark bg-black border-bottom border-success">
       <div className="container">
         <Link className="navbar-brand fw-bold d-flex align-items-center gap-2 text-success" to="/">
           <img
@@ -147,5 +148,6 @@ export default function Navbar() {
         </div>
       </div>
     </nav>
+    </header>
   );
 }

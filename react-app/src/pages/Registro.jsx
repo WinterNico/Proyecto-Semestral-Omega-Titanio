@@ -25,10 +25,45 @@ export default function Registro() {
   });
 
   const [errores, setErrores] = useState({});
+  const [tocados, setTocados] = useState({});
   const [errorGeneral, setErrorGeneral] = useState('');
 
   const regionObj =
     REGIONES_COMUNAS.find((r) => r.nombre === form.region) || REGIONES_COMUNAS[0];
+
+  // Reglas de validación: se aplican en tiempo real (al salir del campo y al escribir) y al enviar
+  const validar = (f) => {
+    const err = {};
+    if (!validarRun(f.run)) {
+      err.run = 'RUN inválido (7 a 9 caracteres sin puntos ni guión, ej: 19011022K).';
+    }
+    if (!f.nombre.trim()) err.nombre = 'Ingresa tu nombre.';
+    if (!f.apellidos.trim()) err.apellidos = 'Ingresa tus apellidos.';
+    if (!validarCorreo(f.correo)) {
+      err.correo = 'Usa @duoc.cl, @profesor.duoc.cl o @gmail.com.';
+    }
+    if (f.password.length < 4 || f.password.length > 10) {
+      err.password = 'La contraseña debe tener entre 4 y 10 caracteres.';
+    }
+    if (f.password !== f.confirmPassword) {
+      err.confirmPassword = 'Las contraseñas no coinciden.';
+    }
+    if (!f.calle.trim()) err.calle = 'Ingresa tu dirección.';
+    return err;
+  };
+
+  // Muestra el error de un campo solo si el usuario ya lo tocó
+  const handleBlur = (e) => {
+    const { name } = e.target;
+    setTocados((prev) => ({ ...prev, [name]: true }));
+    setErrores(validar(form));
+  };
+
+  // Sugerencias de dominio para el correo (datalist)
+  const usuarioCorreo = form.correo.split('@')[0];
+  const sugerenciasCorreo = usuarioCorreo
+    ? ['duoc.cl', 'profesor.duoc.cl', 'gmail.com'].map((d) => `${usuarioCorreo}@${d}`)
+    : [];
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -40,31 +75,18 @@ export default function Registro() {
         comuna: reg ? reg.comunas[0] : '',
       }));
     } else {
-      setForm((prev) => ({ ...prev, [name]: value }));
+      const nuevo = { ...form, [name]: value };
+      setForm(nuevo);
+      // Error en tiempo real: solo en campos que ya se tocaron
+      if (tocados[name] || (name === 'password' && tocados.confirmPassword)) setErrores(validar(nuevo));
     }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const err = {};
     setErrorGeneral('');
-
-    if (!validarRun(form.run)) {
-      err.run = 'RUN inválido (7 a 9 caracteres sin puntos ni guión, ej: 19011022K).';
-    }
-    if (!form.nombre.trim()) err.nombre = 'Ingresa tu nombre.';
-    if (!form.apellidos.trim()) err.apellidos = 'Ingresa tus apellidos.';
-    if (!validarCorreo(form.correo)) {
-      err.correo = 'Usa @duoc.cl, @profesor.duoc.cl o @gmail.com.';
-    }
-    if (form.password.length < 4 || form.password.length > 10) {
-      err.password = 'La contraseña debe tener entre 4 y 10 caracteres.';
-    }
-    if (form.password !== form.confirmPassword) {
-      err.confirmPassword = 'Las contraseñas no coinciden.';
-    }
-    if (!form.calle.trim()) err.calle = 'Ingresa tu dirección.';
-
+    const err = validar(form);
+    setTocados({ run: true, nombre: true, apellidos: true, correo: true, password: true, confirmPassword: true, calle: true });
     setErrores(err);
     if (Object.keys(err).length > 0) return;
 
@@ -89,101 +111,129 @@ export default function Registro() {
           )}
 
           <form onSubmit={handleSubmit} noValidate>
+            <datalist id="reg-correos">
+              {sugerenciasCorreo.map((s) => (
+                <option key={s} value={s} />
+              ))}
+            </datalist>
             <div className="row g-3">
               <div className="col-12 col-md-6">
-                <label className="form-label small">RUN (Sin puntos ni guión) *</label>
+                <label htmlFor="reg-run" className="form-label small">RUN (Sin puntos ni guión) *</label>
                 <input
+                  id="reg-run"
                   type="text"
                   name="run"
+                  autoComplete="off"
+                  maxLength={9}
                   placeholder="Ej: 19011022K"
                   value={form.run}
                   onChange={handleChange}
+                  onBlur={handleBlur}
                   className={`form-control bg-dark text-light border-secondary ${
-                    errores.run ? 'is-invalid' : ''
+                    (tocados.run && errores.run) ? 'is-invalid' : ''
                   }`}
                 />
-                {errores.run && <div className="invalid-feedback">{errores.run}</div>}
+                {(tocados.run && errores.run) && <div className="invalid-feedback">{(tocados.run && errores.run)}</div>}
               </div>
 
               <div className="col-12 col-md-6">
-                <label className="form-label small">Correo Electrónico *</label>
+                <label htmlFor="reg-correo" className="form-label small">Correo Electrónico *</label>
                 <input
+                  id="reg-correo"
                   type="email"
                   name="correo"
+                  autoComplete="email"
+                  list="reg-correos"
                   placeholder="ejemplo@duoc.cl / @gmail.com"
                   value={form.correo}
                   onChange={handleChange}
+                  onBlur={handleBlur}
                   className={`form-control bg-dark text-light border-secondary ${
-                    errores.correo ? 'is-invalid' : ''
+                    (tocados.correo && errores.correo) ? 'is-invalid' : ''
                   }`}
                 />
-                {errores.correo && <div className="invalid-feedback">{errores.correo}</div>}
+                {(tocados.correo && errores.correo) && <div className="invalid-feedback">{(tocados.correo && errores.correo)}</div>}
               </div>
 
               <div className="col-12 col-md-6">
-                <label className="form-label small">Nombre *</label>
+                <label htmlFor="reg-nombre" className="form-label small">Nombre *</label>
                 <input
+                  id="reg-nombre"
                   type="text"
                   name="nombre"
+                  autoComplete="given-name"
                   value={form.nombre}
                   onChange={handleChange}
+                  onBlur={handleBlur}
                   className={`form-control bg-dark text-light border-secondary ${
-                    errores.nombre ? 'is-invalid' : ''
+                    (tocados.nombre && errores.nombre) ? 'is-invalid' : ''
                   }`}
                 />
-                {errores.nombre && <div className="invalid-feedback">{errores.nombre}</div>}
+                {(tocados.nombre && errores.nombre) && <div className="invalid-feedback">{(tocados.nombre && errores.nombre)}</div>}
               </div>
 
               <div className="col-12 col-md-6">
-                <label className="form-label small">Apellidos *</label>
+                <label htmlFor="reg-apellidos" className="form-label small">Apellidos *</label>
                 <input
+                  id="reg-apellidos"
                   type="text"
                   name="apellidos"
+                  autoComplete="family-name"
                   value={form.apellidos}
                   onChange={handleChange}
+                  onBlur={handleBlur}
                   className={`form-control bg-dark text-light border-secondary ${
-                    errores.apellidos ? 'is-invalid' : ''
+                    (tocados.apellidos && errores.apellidos) ? 'is-invalid' : ''
                   }`}
                 />
-                {errores.apellidos && <div className="invalid-feedback">{errores.apellidos}</div>}
+                {(tocados.apellidos && errores.apellidos) && <div className="invalid-feedback">{(tocados.apellidos && errores.apellidos)}</div>}
               </div>
 
               <div className="col-12 col-md-6">
-                <label className="form-label small">Contraseña *</label>
+                <label htmlFor="reg-password" className="form-label small">Contraseña *</label>
                 <input
+                  id="reg-password"
                   type="password"
                   name="password"
+                  autoComplete="new-password"
                   value={form.password}
                   onChange={handleChange}
+                  onBlur={handleBlur}
                   className={`form-control bg-dark text-light border-secondary ${
-                    errores.password ? 'is-invalid' : ''
+                    (tocados.password && errores.password) ? 'is-invalid' : ''
                   }`}
                 />
-                {errores.password && <div className="invalid-feedback">{errores.password}</div>}
+                {(tocados.password && errores.password) && <div className="invalid-feedback">{(tocados.password && errores.password)}</div>}
               </div>
 
               <div className="col-12 col-md-6">
-                <label className="form-label small">Confirmar Contraseña *</label>
+                <label htmlFor="reg-confirmPassword" className="form-label small">Confirmar Contraseña *</label>
                 <input
+                  id="reg-confirmPassword"
                   type="password"
                   name="confirmPassword"
+                  autoComplete="new-password"
                   value={form.confirmPassword}
                   onChange={handleChange}
+                  onBlur={handleBlur}
                   className={`form-control bg-dark text-light border-secondary ${
-                    errores.confirmPassword ? 'is-invalid' : ''
+                    (tocados.confirmPassword && errores.confirmPassword) ? 'is-invalid' : ''
                   }`}
                 />
-                {errores.confirmPassword && (
-                  <div className="invalid-feedback">{errores.confirmPassword}</div>
+                {(tocados.confirmPassword && errores.confirmPassword) && (
+                  <div className="invalid-feedback">{(tocados.confirmPassword && errores.confirmPassword)}</div>
                 )}
               </div>
 
               <div className="col-12 col-md-6">
-                <label className="form-label small">Región *</label>
+                <label htmlFor="reg-region" className="form-label small">Región *</label>
                 <select
+                  id="reg-region"
                   name="region"
+                  autoComplete="address-level1"
                   value={form.region}
                   onChange={handleChange}
+                  onBlur={handleBlur}
                   className="form-select bg-dark text-light border-secondary"
                 >
                   {REGIONES_COMUNAS.map((r) => (
@@ -195,11 +245,14 @@ export default function Registro() {
               </div>
 
               <div className="col-12 col-md-6">
-                <label className="form-label small">Comuna *</label>
+                <label htmlFor="reg-comuna" className="form-label small">Comuna *</label>
                 <select
+                  id="reg-comuna"
                   name="comuna"
+                  autoComplete="address-level2"
                   value={form.comuna}
                   onChange={handleChange}
+                  onBlur={handleBlur}
                   className="form-select bg-dark text-light border-secondary"
                 >
                   {regionObj.comunas.map((c) => (
@@ -211,26 +264,33 @@ export default function Registro() {
               </div>
 
               <div className="col-12 col-md-8">
-                <label className="form-label small">Calle y Número *</label>
+                <label htmlFor="reg-calle" className="form-label small">Calle y Número *</label>
                 <input
+                  id="reg-calle"
                   type="text"
                   name="calle"
+                  autoComplete="street-address"
+                  maxLength={100}
                   value={form.calle}
                   onChange={handleChange}
+                  onBlur={handleBlur}
                   className={`form-control bg-dark text-light border-secondary ${
-                    errores.calle ? 'is-invalid' : ''
+                    (tocados.calle && errores.calle) ? 'is-invalid' : ''
                   }`}
                 />
-                {errores.calle && <div className="invalid-feedback">{errores.calle}</div>}
+                {(tocados.calle && errores.calle) && <div className="invalid-feedback">{(tocados.calle && errores.calle)}</div>}
               </div>
 
               <div className="col-12 col-md-4">
-                <label className="form-label small">Departamento (opcional)</label>
+                <label htmlFor="reg-departamento" className="form-label small">Departamento (opcional)</label>
                 <input
+                  id="reg-departamento"
                   type="text"
                   name="departamento"
+                  autoComplete="address-line2"
                   value={form.departamento}
                   onChange={handleChange}
+                  onBlur={handleBlur}
                   className="form-control bg-dark text-light border-secondary"
                 />
               </div>

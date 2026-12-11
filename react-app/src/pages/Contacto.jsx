@@ -8,14 +8,23 @@ export default function Contacto() {
   const [errores, setErrores] = useState({});
   const [exito, setExito] = useState(false);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  // Reglas de validación (se usan en tiempo real y al enviar)
+  const validar = (n, c, m) => {
     const err = {};
-    if (!nombre.trim()) err.nombre = 'El nombre es obligatorio.';
-    if (!validarCorreo(correo)) {
+    if (!n.trim()) err.nombre = 'El nombre es obligatorio.';
+    if (!validarCorreo(c)) {
       err.correo = 'Dominio no permitido. Usa @duoc.cl, @profesor.duoc.cl o @gmail.com';
     }
-    if (!comentario.trim()) err.comentario = 'El comentario es obligatorio.';
+    if (!m.trim()) err.comentario = 'El comentario es obligatorio.';
+    return err;
+  };
+
+  const handleBlur = () => setErrores(validar(nombre, correo, comentario));
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setExito(false);
+    const err = validar(nombre, correo, comentario);
 
     setErrores(err);
     if (Object.keys(err).length === 0) {
@@ -46,12 +55,16 @@ export default function Contacto() {
 
           <form onSubmit={handleSubmit} noValidate>
             <div className="mb-3">
-              <label className="form-label small">Nombre Completo *</label>
+              <label htmlFor="contacto-nombre" className="form-label small">Nombre Completo *</label>
               <input
+                id="contacto-nombre"
+                name="nombre"
+                autoComplete="name"
                 type="text"
                 maxLength="100"
                 value={nombre}
-                onChange={(e) => setNombre(e.target.value)}
+                onChange={(e) => { setNombre(e.target.value); if (errores.nombre) setErrores(validar(e.target.value, correo, comentario)); }}
+                onBlur={handleBlur}
                 className={`form-control bg-dark text-light border-secondary ${
                   errores.nombre ? 'is-invalid' : ''
                 }`}
@@ -59,14 +72,31 @@ export default function Contacto() {
               {errores.nombre && <div className="invalid-feedback">{errores.nombre}</div>}
             </div>
 
+            <datalist id="contacto-correos">
+
+              {['duoc.cl', 'profesor.duoc.cl', 'gmail.com'].map((d) => (
+
+
+                <option key={d} value={`${correo.split('@')[0] || 'usuario'}@${d}`} />
+
+
+              ))}
+
+            </datalist>
+
             <div className="mb-3">
-              <label className="form-label small">Correo Electrónico *</label>
+              <label htmlFor="contacto-correo" className="form-label small">Correo Electrónico *</label>
               <input
+                id="contacto-correo"
+                name="correo"
+                autoComplete="email"
+                list="contacto-correos"
                 type="email"
                 maxLength="100"
                 placeholder="ejemplo@duoc.cl / @gmail.com"
                 value={correo}
-                onChange={(e) => setCorreo(e.target.value)}
+                onChange={(e) => { setCorreo(e.target.value); if (errores.correo) setErrores(validar(nombre, e.target.value, comentario)); }}
+                onBlur={handleBlur}
                 className={`form-control bg-dark text-light border-secondary ${
                   errores.correo ? 'is-invalid' : ''
                 }`}
@@ -75,14 +105,18 @@ export default function Contacto() {
             </div>
 
             <div className="mb-3">
-              <label className="form-label small">
+              <label htmlFor="contacto-comentario" className="form-label small">
                 Comentario o Consulta * (Máx. 500 caracteres)
               </label>
               <textarea
+              id="contacto-comentario"
+              name="comentario"
+              autoComplete="off"
                 rows="4"
                 maxLength="500"
                 value={comentario}
-                onChange={(e) => setComentario(e.target.value.slice(0, 500))}
+                onChange={(e) => { setComentario(e.target.value.slice(0, 500)); if (errores.comentario) setErrores(validar(nombre, correo, e.target.value)); }}
+                onBlur={handleBlur}
                 className={`form-control bg-dark text-light border-secondary ${
                   errores.comentario ? 'is-invalid' : ''
                 }`}

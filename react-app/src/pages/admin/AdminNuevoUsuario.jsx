@@ -159,8 +159,10 @@ const AdminNuevoUsuario = () => {
           <form onSubmit={handleSubmit} noValidate>
             <div className="row mb-3">
               <div className="col-md-6">
-                <label className="form-label fw-bold">RUN *</label>
+                <label htmlFor="usr-run" className="form-label fw-bold">RUN *</label>
                 <input
+                  id="usr-run"
+                  autoComplete="off"
                   type="text"
                   className={`form-control bg-dark text-light border-secondary ${errores.run ? 'is-invalid' : ''}`}
                   name="run"
@@ -176,8 +178,9 @@ const AdminNuevoUsuario = () => {
                 )}
               </div>
               <div className="col-md-6">
-                <label className="form-label fw-bold">Rol *</label>
+                <label htmlFor="usr-rol" className="form-label fw-bold">Rol *</label>
                 <select
+                  id="usr-rol"
                   className={`form-select bg-dark text-light border-secondary ${errores.rol ? 'is-invalid' : ''}`}
                   name="rol"
                   required
@@ -195,8 +198,10 @@ const AdminNuevoUsuario = () => {
 
             <div className="row mb-3">
               <div className="col-md-6">
-                <label className="form-label fw-bold">Nombre *</label>
+                <label htmlFor="usr-nombre" className="form-label fw-bold">Nombre *</label>
                 <input
+                  id="usr-nombre"
+                  autoComplete="given-name"
                   type="text"
                   className={`form-control bg-dark text-light border-secondary ${errores.nombre ? 'is-invalid' : ''}`}
                   name="nombre"
@@ -207,8 +212,10 @@ const AdminNuevoUsuario = () => {
                 {errores.nombre && <div className="invalid-feedback">{errores.nombre}</div>}
               </div>
               <div className="col-md-6">
-                <label className="form-label fw-bold">Apellidos *</label>
+                <label htmlFor="usr-apellidos" className="form-label fw-bold">Apellidos *</label>
                 <input
+                  id="usr-apellidos"
+                  autoComplete="family-name"
                   type="text"
                   className={`form-control bg-dark text-light border-secondary ${errores.apellidos ? 'is-invalid' : ''}`}
                   name="apellidos"
@@ -221,8 +228,10 @@ const AdminNuevoUsuario = () => {
             </div>
 
             <div className="mb-3">
-              <label className="form-label fw-bold">Correo Electrónico *</label>
+              <label htmlFor="usr-correo" className="form-label fw-bold">Correo Electrónico *</label>
               <input
+                id="usr-correo"
+                autoComplete="email"
                 type="email"
                 className={`form-control bg-dark text-light border-secondary ${errores.correo ? 'is-invalid' : ''}`}
                 name="correo"
@@ -235,10 +244,12 @@ const AdminNuevoUsuario = () => {
             </div>
 
             <div className="mb-3">
-              <label className="form-label fw-bold">
+              <label htmlFor="usr-password" className="form-label fw-bold">
                 {esEdicion ? 'Nueva Contraseña (opcional)' : 'Contraseña *'}
               </label>
               <input
+                id="usr-password"
+                autoComplete="new-password"
                 type="password"
                 className={`form-control bg-dark text-light border-secondary ${errores.password ? 'is-invalid' : ''}`}
                 name="password"
@@ -252,8 +263,10 @@ const AdminNuevoUsuario = () => {
 
             <div className="row mb-3">
               <div className="col-md-6">
-                <label className="form-label fw-bold">Región *</label>
+                <label htmlFor="usr-region" className="form-label fw-bold">Región *</label>
                 <select
+                  id="usr-region"
+                  autoComplete="address-level1"
                   className={`form-select bg-dark text-light border-secondary ${errores.region ? 'is-invalid' : ''}`}
                   name="region"
                   required
@@ -270,8 +283,10 @@ const AdminNuevoUsuario = () => {
                 {errores.region && <div className="invalid-feedback">{errores.region}</div>}
               </div>
               <div className="col-md-6">
-                <label className="form-label fw-bold">Comuna *</label>
+                <label htmlFor="usr-comuna" className="form-label fw-bold">Comuna *</label>
                 <select
+                  id="usr-comuna"
+                  autoComplete="address-level2"
                   className={`form-select bg-dark text-light border-secondary ${errores.comuna ? 'is-invalid' : ''}`}
                   name="comuna"
                   required
@@ -291,8 +306,10 @@ const AdminNuevoUsuario = () => {
 
             <div className="row mb-4">
               <div className="col-md-6">
-                <label className="form-label fw-bold">Calle</label>
+                <label htmlFor="usr-calle" className="form-label fw-bold">Calle</label>
                 <input
+                  id="usr-calle"
+                  autoComplete="street-address"
                   type="text"
                   className="form-control bg-dark text-light border-secondary"
                   name="calle"
@@ -302,8 +319,10 @@ const AdminNuevoUsuario = () => {
                 />
               </div>
               <div className="col-md-6">
-                <label className="form-label fw-bold">Depto / Casa</label>
+                <label htmlFor="usr-departamento" className="form-label fw-bold">Depto / Casa</label>
                 <input
+                  id="usr-departamento"
+                  autoComplete="address-line2"
                   type="text"
                   className="form-control bg-dark text-light border-secondary"
                   name="departamento"
