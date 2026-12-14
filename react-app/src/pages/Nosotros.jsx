@@ -34,12 +34,17 @@ export default function Nosotros() {
       <section className="mb-5" aria-labelledby="nosotros-video">
         <h2 id="nosotros-video" className="h4 fw-bold text-success mb-3">Conoce Omega Titanio</h2>
         <div className="ratio ratio-16x9 border border-secondary rounded overflow-hidden">
-          <iframe
-            src="https://www.youtube.com/embed/zPwK-h8RHWs"
+          {/* Video propio servido desde public/assets/video (HTML5 <video> embebido) */}
+          <video
+            controls
+            preload="metadata"
+            playsInline
             title="Video de presentación de Omega Titanio"
-            loading="lazy"
-            allowFullScreen
-          ></iframe>
+            className="bg-black"
+          >
+            <source src="/assets/video/VideoFullstack.mp4" type="video/mp4" />
+            Tu navegador no soporta la reproducción de video.
+          </video>
         </div>
       </section>
 
