@@ -115,7 +115,7 @@ describe('Formularios', () => {
       const run = getByLabelText(/^RUN/);
       escribir(run, '123');
       fireEvent.blur(run);
-      escribir(run, '19011022K');
+      escribir(run, '190110222');
       expect(run.classList.contains('is-invalid')).toBeFalse();
       expect(container.querySelector('.invalid-feedback')).toBeNull();
     });

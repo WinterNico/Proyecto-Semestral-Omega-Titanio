@@ -1,39 +1,27 @@
-/*
-// PARA QUE FUNCIONE SIN APROBAR EL TEST
+const REGEX_EMAIL = /^[a-zA-Z0-9._%+-]+@(duoc\.cl|profesor\.duoc\.cl|gmail\.com)$/i;
+const REGEX_RUN = /^[0-9]{7,8}[0-9K]$/;
+
+// Valida formato Y dígito verificador del RUN chileno (algoritmo módulo 11).
+// Es el mismo cálculo que hace el backend en RunValidator.java.
 export function validarRun(run) {
   if (!run || typeof run !== 'string') return false;
   const limpio = run.replace(/[.-]/g, '').trim().toUpperCase();
-  
-  // Formato basico: 7-8 dígitos + 1 dígito verificador (K o 0-9)
-  if (!/^[0-9]{7,8}[0-9K]$/.test(limpio)) return false;
-  
-  // (dígito verificador chileno)
+  if (!REGEX_RUN.test(limpio)) return false;
+
   const cuerpo = limpio.slice(0, -1);
   const dvIngresado = limpio.slice(-1);
-  
+
+  // Se recorre el cuerpo de derecha a izquierda multiplicando por 2,3,4,5,6,7,2,3...
   let suma = 0;
-  let mult = 2;
+  let multiplicador = 2;
   for (let i = cuerpo.length - 1; i >= 0; i--) {
-    suma += parseInt(cuerpo[i], 10) * mult;
-    mult = mult === 7 ? 2 : mult + 1;
+    suma += Number(cuerpo[i]) * multiplicador;
+    multiplicador = multiplicador === 7 ? 2 : multiplicador + 1;
   }
-  const dvCalculado = 11 - (suma % 11);
-  const dvEsperado = dvCalculado === 11 ? '0' : dvCalculado === 10 ? 'K' : String(dvCalculado);
-  
+  const resto = 11 - (suma % 11);
+  const dvEsperado = resto === 11 ? '0' : resto === 10 ? 'K' : String(resto);
+
   return dvIngresado === dvEsperado;
-
-  // DEBES CAMBIAR EN AdminNuevoUsuario.jsx:
-  pattern="^[0-9]{7,8}[0-9Kk]$"
-  SE ENCUENTRA EN UN INPUT
-}
-*/
-const REGEX_EMAIL = /^[a-zA-Z0-9._%+-]+@(duoc\.cl|profesor\.duoc\.cl|gmail\.com)$/i;
-const REGEX_RUN = /^[0-9]{7,8}[0-9Kk]$/;
-
-export function validarRun(run) {
-  if (!run || typeof run !== 'string') return false;
-  const limpio = run.replace(/[.-]/g, '').trim().toUpperCase();
-  return REGEX_RUN.test(limpio);
 }
 
 

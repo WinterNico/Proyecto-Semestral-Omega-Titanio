@@ -5,8 +5,15 @@ describe('Pruebas Unitarias - Panel Admin (Jasmine)', () => {
 
     // --- PRUEBAS DE VALIDACIONES (6 pruebas) ---
     describe('Módulo de Validaciones', () => {
-        it('1. validarRun: Debe retornar true para un RUN válido (19011022K)', () => {
-            expect(validarRun('19011022K')).toBeTrue();
+        it('1. validarRun: Debe retornar true para un RUN válido (190110222)', () => {
+            expect(validarRun('190110222')).toBeTrue();
+            expect(validarRun('20987654K')).toBeTrue();
+            expect(validarRun('19.011.022-2')).toBeTrue();
+        });
+
+        it('1b. validarRun: Debe retornar false si el dígito verificador no corresponde (19011022K)', () => {
+            expect(validarRun('19011022K')).toBeFalse();
+            expect(validarRun('209876543')).toBeFalse();
         });
 
         it('2. validarRun: Debe retornar false para un RUN inválido o corto (123)', () => {

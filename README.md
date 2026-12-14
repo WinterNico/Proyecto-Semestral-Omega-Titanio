@@ -200,9 +200,9 @@ react-app/
 npm test
 ```
 
-**Resultado:** 48 pruebas, todas exitosas.
+**Resultado:** 49 pruebas, todas exitosas.
 
-- `admin.spec.js`: validaciones (RUN, correo, precios) y repositorio.
+- `admin.spec.js`: validaciones (RUN con dígito verificador módulo 11, correo, precios) y repositorio.
 - `components.spec.js`: `MetricCard` y `RutaProtegida`:
   - sin sesión va al login;
   - el cliente vuelve a la tienda;
@@ -212,7 +212,7 @@ npm test
 
 | Cobertura | Sentencias | Ramas | Funciones | Líneas |
 |---|---|---|---|---|
-| Total | 95,31 % | 79,41 % | 100 % | 100 % |
+| Total | 96,05 % | 80,95 % | 100 % | 100 % |
 
 La integración con la API (login, compras, permisos por rol y renovación del token) se probó manualmente con el backend corriendo; el detalle está en el *Documento de APIs e Integración*.
 

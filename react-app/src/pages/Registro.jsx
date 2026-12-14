@@ -35,7 +35,7 @@ export default function Registro() {
   const validar = (f) => {
     const err = {};
     if (!validarRun(f.run)) {
-      err.run = 'RUN inválido (7 a 9 caracteres sin puntos ni guión, ej: 19011022K).';
+      err.run = 'RUN inválido: revisa el dígito verificador (sin puntos ni guión, ej: 190110222).';
     }
     if (!f.nombre.trim()) err.nombre = 'Ingresa tu nombre.';
     if (!f.apellidos.trim()) err.apellidos = 'Ingresa tus apellidos.';
@@ -125,7 +125,7 @@ export default function Registro() {
                   name="run"
                   autoComplete="off"
                   maxLength={9}
-                  placeholder="Ej: 19011022K"
+                  placeholder="Ej: 190110222"
                   value={form.run}
                   onChange={handleChange}
                   onBlur={handleBlur}

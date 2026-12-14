@@ -70,7 +70,7 @@ const AdminNuevoUsuario = () => {
   const validarFormulario = () => {
     const nuevosErrores = {};
     if (!formData.run.trim()) nuevosErrores.run = 'RUN es obligatorio';
-    else if (!validarRun(formData.run)) nuevosErrores.run = 'RUN inválido (formato: 12345678K)';
+    else if (!validarRun(formData.run)) nuevosErrores.run = 'RUN inválido: revisa el formato (12345678K) y el dígito verificador';
     if (!formData.rol) nuevosErrores.rol = 'Rol es obligatorio';
     if (!formData.nombre.trim()) nuevosErrores.nombre = 'Nombre es obligatorio';
     if (!formData.apellidos.trim()) nuevosErrores.apellidos = 'Apellidos son obligatorios';
@@ -166,7 +166,7 @@ const AdminNuevoUsuario = () => {
                   type="text"
                   className={`form-control bg-dark text-light border-secondary ${errores.run ? 'is-invalid' : ''}`}
                   name="run"
-                  placeholder="Ej: 19011022K"
+                  placeholder="Ej: 190110222"
                   required
                   onChange={handleChange}
                   value={formData.run}
